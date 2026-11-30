@@ -24,22 +24,19 @@ ENG_DIR = os.path.join(HERE, '引擎')
 
 
 def precomp_path():
-    for p in (os.path.join(HERE, 'precomp.exe'),
-              r'C:\WeChat-AI\_testdata\precomp\windows\precomp.exe'):
-        if os.path.exists(p):
-            return p
-    return None
+    p = os.path.join(HERE, 'precomp.exe')
+    return p if os.path.isfile(p) else None
 
 
 PRECOMP_CAND = ('.zip', '.apk', '.jar', '.gz', '.tgz', '.docx', '.xlsx', '.pptx', '.epub', '.swf')
 ORDER = ['zfuse-core', 'zfuse-mid', 'zfuse-opt', 'lcmx', 'lcmxn_v3']
 
 ENG_INFO = {
-    'zfuse-core': ('极速模式', '多文件流水线，2.25 GB 约 2 秒。'),
-    'zfuse-opt':  ('最高压缩快档', 'BT4 二叉树 + 价格驱动最优解析，压缩比超过 7-Zip，耗时约 90 秒。'),
+    'zfuse-core': ('极速模式', '多文件流水线，2.25 GB 约 3 秒。'),
+    'zfuse-opt':  ('最高压缩快档', 'BT4 二叉树 + 价格驱动最优解析，压缩比超过 7-Zip，耗时约 36 秒。'),
     'zfuse-mid':  ('均衡模式', '体积更小，速度约为极速模式的 1/3。'),
-    'lcmx':       ('高压缩模式', '上下文混合模型，压缩比更高，耗时数十分钟。'),
-    'lcmxn_v3':   ('极限压缩',  '压缩比最高，耗时可达数小时，适合冷数据归档。'),
+    'lcmx':       ('高压缩模式', '上下文混合模型，压缩比更高。'),
+    'lcmxn_v3':   ('极限压缩',  '压缩比最高，适合冷数据归档。'),
 }
 
 
@@ -288,7 +285,7 @@ class App:
         e = self.cur()
         if not e:
             return
-        self.lbl_warn.configure(text='耗时较长，2.25 GB 约需数十分钟至数小时' if e[4] else '')
+        self.lbl_warn.configure(text='高压缩档耗时较长，请耐心等待' if e[4] else '')
 
     def pt(self, s):
         self.log.insert('end', s + '\n')
