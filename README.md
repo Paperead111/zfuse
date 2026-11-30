@@ -2,6 +2,8 @@
 
 **为文件树设计的极速无损压缩器** —— 纯 C 实现，单文件绿色可执行，压缩比超过 7-Zip。
 
+> 📄 [完整工作报告](docs/zfuse-完整工作报告.md) —— 开发过程、实测数据、瓶颈分析与路线复盘
+
 [![C](https://img.shields.io/badge/language-C-blue.svg)]()
 [![Platform](https://img.shields.io/badge/platform-Windows-lightgrey.svg)]()
 [![License](https://img.shields.io/badge/license-MIT-green.svg)]()
